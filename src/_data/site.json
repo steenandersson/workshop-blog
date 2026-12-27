@@ -1,0 +1,13 @@
+{
+  "title": "Workbench Log",
+  "description": "Notes on making things: keyboards, old computers and small software.",
+  "author": "Steen",
+  "url": "https://steenandersson.github.io/workshop-blog/",
+  "issue": "Winter 2026",
+  "themes": [
+    { "id": "mac", "label": "1-bit Mac" },
+    { "id": "pdp", "label": "PDP-11" },
+    { "id": "nordic", "label": "Scandi" }
+  ],
+  "defaultTheme": "mac"
+}

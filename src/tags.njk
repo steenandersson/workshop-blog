@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+title: Tags
+permalink: /tags/
+---
+<section class="win" aria-label="Tags">
+<div class="tb"><span>Tags</span></div>
+<div class="wb">
+<div class="intro"><h1>Tags</h1></div>
+<ul class="tags">{% for t in collections.tagList %}<li><a href="/tags/{{ t | slugify }}/">{{ t }} ({{ collections[t].length }})</a></li>{% endfor %}</ul>
+</div>
+<i class="sb" aria-hidden="true"></i>
+</section>

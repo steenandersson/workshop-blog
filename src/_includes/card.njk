@@ -1,0 +1,9 @@
+<a class="card" href="{{ post.url }}">
+{% if post.data.image %}<figure class="ill"><img src="{{ post.data.image }}" alt=""></figure>{% endif %}
+<div class="ct">
+<p class="meta">{{ post.date | bitLamps | safe }}<time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>{% for t in post.data.tags | withoutPosts %}<span>{{ t }}</span>{% endfor %}</p>
+<h2>{{ post.data.title }}</h2>
+{% if post.data.lede %}<p class="x">{{ post.data.lede }}</p>{% endif %}
+<span class="more">Read post</span>
+</div>
+</a>

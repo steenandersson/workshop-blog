@@ -1,0 +1,27 @@
+/* Shared structure: one markup, three skins. Theme files only restyle these classes. */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{overflow-x:clip;padding-bottom:110px;min-height:100vh}
+a{color:inherit}
+figure{margin:0}
+img{max-width:100%;display:block}
+.ill{overflow:hidden}
+.ill img,.ill svg{display:block;width:100%;height:100%;object-fit:cover}
+.k1{fill:var(--i1)}.k2{fill:var(--i2)}.k3{fill:var(--i3)}.k4{fill:var(--i4)}
+.card{display:block;text-decoration:none;color:inherit}
+.meta time~span::before{content:"·";margin:0 .45em}
+.bits,.lmp,.desk,.clock,.issue,.sb,.logo{display:none}
+.win{position:relative}
+pre{overflow-x:auto;margin:1.6em 0}
+code{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:2em 0 0;list-style:none}
+.tags a{text-decoration:none}
+.pf{display:flex;flex-wrap:wrap;gap:12px;margin-top:2em}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;text-decoration:none}
+
+/* Theme switcher: sits outside every theme so it always looks the same. */
+.switch{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:50;padding:6px;width:max-content;max-width:calc(100vw - 24px);background:rgba(18,18,18,.94);border-radius:14px;font:600 14px/1 system-ui,-apple-system,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.seg{display:flex;background:#2c2c2c;border-radius:10px;padding:3px}
+.seg button{min-height:40px;padding:0 14px;border:0;background:none;color:#ddd;border-radius:8px;font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#111}
+.switch button:focus-visible{outline:2px solid #7cc8ff;outline-offset:2px}

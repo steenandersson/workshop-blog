@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+title: Archive
+permalink: /archive/
+---
+<section class="win" aria-label="Archive">
+<div class="tb"><span>Archive</span></div>
+<div class="wb">
+<div class="intro"><h1>Archive</h1><p>Every post, newest first.</p></div>
+<div class="cards">
+{% for post in collections.posts %}{% include "card.njk" %}{% endfor %}
+</div>
+</div>
+<i class="sb" aria-hidden="true"></i>
+</section>

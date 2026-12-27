@@ -1,0 +1,28 @@
+---
+layout: layouts/base.njk
+---
+<article class="win">
+<div class="tb"><span>{{ title }}</span></div>
+<div class="wb">
+<header class="ph">
+<p class="meta">{{ page.date | bitLamps | safe }}<time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>{% for t in tags | withoutPosts %}<span>{{ t }}</span>{% endfor %}<span>{{ content | readMinutes }} min read</span></p>
+<h1>{{ title }}</h1>
+{% if lede %}<p class="lede">{{ lede }}</p>{% endif %}
+</header>
+{% if image %}<figure>
+<div class="hero ill"><img src="{{ image }}" alt="{{ imageAlt }}"></div>
+{% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
+</figure>{% endif %}
+<div class="body">
+{{ content | safe }}
+<ul class="tags">{% for t in tags | withoutPosts %}<li><a href="/tags/{{ t | slugify }}/">{{ t }}</a></li>{% endfor %}</ul>
+<div class="pf">
+<a class="btn def" href="/">All posts</a>
+{% set prev = collections.posts | getPreviousCollectionItem %}{% set next = collections.posts | getNextCollectionItem %}
+{% if next %}<a class="btn" href="{{ next.url }}">Older post</a>{% endif %}
+{% if prev %}<a class="btn" href="{{ prev.url }}">Newer post</a>{% endif %}
+</div>
+</div>
+</div>
+<i class="sb" aria-hidden="true"></i>
+</article>

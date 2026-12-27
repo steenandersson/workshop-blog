@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ description or site.description }}">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.title }}">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" id="theme-css" href="/css/themes/{{ site.defaultTheme }}.css">
+<script>
+  // Runs before first paint so a returning reader never sees the wrong theme flash.
+  (function () {
+    var t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t && /^(mac|pdp|nordic)$/.test(t)) {
+      var l = document.getElementById("theme-css");
+      l.href = l.href.replace(/[^/]+\.css$/, t + ".css");
+      document.documentElement.dataset.theme = t;
+    }
+  })();
+</script>
+<script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<pattern id="d50" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#fff"/><rect width="2" height="2" fill="#000"/><rect x="2" y="2" width="2" height="2" fill="#000"/></pattern>
+<pattern id="d25" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#fff"/><rect width="2" height="2" fill="#000"/></pattern>
+</defs>
+</svg>
+
+<div class="desk" aria-hidden="true">
+<span><svg viewBox="0 0 16 16"><path d="M1 1h12l2 2v12H1z" fill="#fff" stroke="#000"/><path d="M4 1h7v5H4z" fill="#000"/><path d="M8 2h2v3H8z" fill="#fff"/><path d="M3 9h10v6H3z" fill="#fff" stroke="#000"/></svg><b>Workbench</b></span>
+<span><svg viewBox="0 0 16 16"><path d="M3 4h10l-1 11H4z" fill="#fff" stroke="#000"/><path d="M2 2.5h12v1.5H2zM6 1h4v1.5H6z" fill="#000"/><path d="M6 6v7M8 6v7M10 6v7" stroke="#000"/></svg><b>Bin</b></span>
+</div>
+
+{% set nav = [
+  { href: "/", label: "Home" },
+  { href: "/archive/", label: "Archive" },
+  { href: "/tags/", label: "Tags" },
+  { href: "/about/", label: "About" }
+] %}
+<header class="mast">
+<p class="issue">{{ site.issue }}</p>
+<a class="brand" href="/"><svg class="logo" viewBox="0 0 9 7" aria-hidden="true"><path d="M0 0h2v5h1V2h3v3h1V0h2v7H0z"/></svg><span>{{ site.title }}</span></a>
+<div class="lmp" aria-hidden="true">{% for b in "010110001101011100" %}<i class="{% if b == "1" %}on{% endif %}{% if loop.last %} run{% endif %}"></i>{% endfor %}</div>
+<nav aria-label="Main">
+{% for n in nav %}<a href="{{ n.href }}"{% if page.url == n.href %} aria-current="page"{% endif %}><i class="sw"></i><span>{{ n.label }}</span></a>
+{% endfor %}</nav>
+<span class="clock" aria-hidden="true"></span>
+</header>
+
+<main>
+{{ content | safe }}
+</main>
+
+<footer class="foot">
+<p>© {{ page.date | year }} {{ site.title }} · <a href="/feed.xml">RSS</a> · Hosted on GitHub Pages</p>
+</footer>
+
+<div class="switch" role="group" aria-label="Theme">
+<div class="seg">
+{% for t in site.themes %}<button type="button" data-theme="{{ t.id }}" aria-pressed="{{ 'true' if t.id == site.defaultTheme else 'false' }}">{{ t.label }}</button>
+{% endfor %}</div>
+</div>
+</body>
+</html>

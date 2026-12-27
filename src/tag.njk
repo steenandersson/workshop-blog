@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.tagList
+  size: 1
+  alias: tag
+permalink: /tags/{{ tag | slugify }}/
+eleventyComputed:
+  title: "Tagged “{{ tag }}”"
+---
+<section class="win" aria-label="Posts tagged {{ tag }}">
+<div class="tb"><span>{{ tag }}</span></div>
+<div class="wb">
+<div class="intro"><h1>Tagged “{{ tag }}”</h1></div>
+<div class="cards">
+{% for post in collections[tag] | reverse %}{% include "card.njk" %}{% endfor %}
+</div>
+</div>
+<i class="sb" aria-hidden="true"></i>
+</section>
