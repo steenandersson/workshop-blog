@@ -1,6 +1,8 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import site from "./src/_data/site.json" with { type: "json" };
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
@@ -19,6 +21,13 @@ export default function (eleventyConfig) {
       base: site.url,
       author: { name: site.author }
     }
+  });
+
+  // Adds ?v=<content hash> to a CSS or JS path so each deploy's files are fetched fresh,
+  // never a cached old script paired with new HTML.
+  eleventyConfig.addFilter("v", (url) => {
+    const hash = createHash("sha1").update(readFileSync("src" + url)).digest("hex").slice(0, 8);
+    return `${url}?v=${hash}`;
   });
 
   eleventyConfig.addPassthroughCopy("src/css");

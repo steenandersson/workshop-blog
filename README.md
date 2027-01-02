@@ -50,7 +50,7 @@ npm start        # http://localhost:8080
 
 That's it. The layout adds the stylesheet and the switcher button from that list.
 
-How switching works: every theme stylesheet is in the page from the start, but only the active one has `media="all"`; the others download quietly in the background with `media="not all"`. A small script in `base.njk` turns on the reader's saved theme before the page first paints (waiting at most 2.5 seconds, then falling back to the default). `theme.js` keeps the current theme on screen until a newly picked one has loaded, retries a failed stylesheet once, and marks the button if it still fails.
+How switching works: every theme stylesheet is in the page from the start, but only the active one has `media="all"`; the others download quietly in the background with `media="not all"`. A small script in `base.njk` turns on the reader's saved theme before the page first paints (waiting at most 2.5 seconds, then falling back to the default). `theme.js` keeps the current theme on screen until a newly picked one has loaded, retries a failed stylesheet once, and marks the button if it still fails. CSS and JS links in the layout go through the `v` filter, which adds a content hash so a new deploy never pairs fresh HTML with a cached old file.
 
 ## First-time GitHub setup
 

@@ -37,7 +37,7 @@
   // Replaces a failed stylesheet with a fresh request that skips the cache.
   function refetch(id) {
     var old = links[id], l = old.cloneNode(false);
-    l.href = old.href.split("?")[0] + "?retry=" + Date.now();
+    l.href = old.href.replace(/[?&]retry=\d+/, "") + (old.href.indexOf("?") < 0 ? "?" : "&") + "retry=" + Date.now();
     l.media = "not all";
     l.removeAttribute("data-state");
     l.addEventListener("load", function () { l.dataset.state = "ok"; });
