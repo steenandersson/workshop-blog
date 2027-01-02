@@ -114,6 +114,14 @@ nav a::after,.brand::after{content:"";position:absolute;right:9px;top:50%;margin
 .desk b{font-weight:400}
 .desk span:nth-child(2) b{font-size:0}
 .desk span:nth-child(2) b::after{content:"dumpster";font-size:13px}
+/* Theme switcher becomes a second small Toolchest under the first, so nothing covers the window. */
+.switch{left:20px;top:250px;bottom:auto;transform:none;width:196px;padding:6px;border-radius:0;background:var(--f);box-shadow:0 0 0 1px var(--dk),inset 2px 2px 0 var(--hi),inset -2px -2px 0 var(--lo),4px 6px 14px rgba(0,0,0,.35);font:400 14px/1 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.switch::before{content:"Themes";display:flex;align-items:center;justify-content:center;height:24px;margin-bottom:3px;background:var(--tt);color:#fff;font-weight:700;font-size:13px;box-shadow:inset 1px 1px 0 var(--tth),inset -1px -1px 0 var(--ttl);text-shadow:1px 1px 0 var(--ttl)}
+.seg{flex-direction:column;gap:3px;padding:0;background:none;border-radius:0}
+.seg button{min-height:32px;padding:0 10px;text-align:left;color:#15151d;background:var(--f);border-radius:0;box-shadow:inset 2px 2px 0 var(--hi),inset -2px -2px 0 var(--lo)}
+.seg button:hover{background:#c4c7d6}
+.seg button[aria-pressed=true]{color:#15151d;background:#a3a7b9;font-weight:700;box-shadow:inset 2px 2px 0 var(--lo),inset -2px -2px 0 var(--hi)}
+body{padding-bottom:30px}
 }
 /* Phones: just the window on a plain desktop, frame slimmed down. */
 @media(max-width:600px){
