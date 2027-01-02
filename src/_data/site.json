@@ -17,8 +17,10 @@
       "id": "pdp",
       "label": "PDP-11",
       "fonts": [
-        "Barlow+Condensed:wght@500;600;700",
-        "IBM+Plex+Mono:wght@400;600"
+        "Special+Elite",
+        "Courier+Prime:ital,wght@0,400;0,700;1,400",
+        "Caveat:wght@500;700",
+        "Barlow+Condensed:wght@700"
       ]
     },
     {
