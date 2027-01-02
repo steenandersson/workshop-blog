@@ -129,3 +129,17 @@ html[data-theme=nordic] .hxC-pic{border:0;margin-bottom:12px}
 html[data-theme=nordic] .hxC-nm,html[data-theme=nordic] .hxC-ct,html[data-theme=nordic] .hxC-bl{padding:0}
 html[data-theme=nordic] .hxC-tile[aria-pressed=true] .hxC-nm{text-decoration:underline;text-underline-offset:5px}
 html[data-theme=nordic] .hxC-tile[aria-pressed=true]{outline:0}
+
+/* SGI IRIX: bevelled frames from the theme's own colours */
+html[data-theme=irix] .hx{--hx-line:1px solid var(--lo,#6c6f84);--hx-soft:#3d3f50;--hx-fill:var(--f,#b4b7c7)}
+html[data-theme=irix] .hx-img{padding:3px;background:var(--f);box-shadow:inset 2px 2px 0 var(--lo),inset -2px -2px 0 var(--hi)}
+html[data-theme=irix] .hxA-t,html[data-theme=irix] .hxC-tile{border:0;padding:4px 4px 10px;background:var(--f);box-shadow:0 0 0 1px var(--dk),inset 2px 2px 0 var(--hi),inset -2px -2px 0 var(--lo)}
+html[data-theme=irix] .hxA-t{padding-bottom:4px}
+html[data-theme=irix] .hxA-cover,html[data-theme=irix] .hxC-pic{border:0}
+html[data-theme=irix] .hxA-b{margin-top:4px;background:var(--well);box-shadow:inset 2px 2px 0 var(--lo),inset -2px -2px 0 var(--hi)}
+html[data-theme=irix] .hxC-pic{padding:3px;box-shadow:inset 2px 2px 0 var(--lo),inset -2px -2px 0 var(--hi)}
+html[data-theme=irix] .hxC-tile[aria-pressed=true]{outline:0;background:#a3a7b9;box-shadow:0 0 0 1px var(--dk),inset 2px 2px 0 var(--lo),inset -2px -2px 0 var(--hi)}
+html[data-theme=irix] .hx-opt,html[data-theme=irix] .hxC-all,html[data-theme=irix] .hx-opt a{border:0;background:var(--f);box-shadow:inset 2px 2px 0 var(--hi),inset -2px -2px 0 var(--lo)}
+html[data-theme=irix] .hx-opt a[aria-current]{background:#a3a7b9;box-shadow:inset 2px 2px 0 var(--lo),inset -2px -2px 0 var(--hi)}
+html[data-theme=irix] .hxA-b h2 a,html[data-theme=irix] .hx-more,html[data-theme=irix] .hxB-toc a{color:var(--ln)}
+html[data-theme=irix] .hx-badge{background:var(--tt);color:#fff;border-color:var(--ttl)}
