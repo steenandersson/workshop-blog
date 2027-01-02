@@ -7,20 +7,54 @@
 <meta name="description" content="{{ description or site.description }}">
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.title }}">
 <link rel="stylesheet" href="/css/base.css">
-<link rel="stylesheet" id="theme-css" href="/css/themes/{{ site.defaultTheme }}.css">
+{#- Every theme's stylesheet is in the page from the start. Only the active one has media="all";
+    the rest download quietly in the background, so switching later needs no network. #}
+{% for t in site.themes %}<link rel="stylesheet" data-theme-css="{{ t.id }}" href="/css/themes/{{ t.id }}.css" media="{{ 'all' if t.id == site.defaultTheme else 'not all' }}">
+{% endfor %}
 <script>
-  // Runs before first paint so a returning reader never sees the wrong theme flash.
+  // Runs before first paint. Turns on the reader's saved theme so the wrong one never flashes,
+  // and notes which theme stylesheets have loaded or failed (theme.js reads that later).
   (function () {
-    var t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
-    if (t && /^(mac|pdp|nordic)$/.test(t)) {
-      var l = document.getElementById("theme-css");
-      l.href = l.href.replace(/[^/]+\.css$/, t + ".css");
-      document.documentElement.dataset.theme = t;
+    var root = document.documentElement;
+    var ids = [{% for t in site.themes %}"{{ t.id }}"{% if not loop.last %}, {% endif %}{% endfor %}];
+    var def = "{{ site.defaultTheme }}", want = null;
+    try { want = localStorage.getItem("theme"); } catch (e) {}
+    if (ids.indexOf(want) < 0) want = def;
+    root.dataset.themeDefault = def;
+    root.dataset.themeWant = want;
+    var links = document.querySelectorAll("link[data-theme-css]");
+    function show(id) {
+      for (var i = 0; i < links.length; i++) links[i].media = links[i].dataset.themeCss === id ? "all" : "not all";
+      root.dataset.theme = id;
     }
+    var timer;
+    function reveal(ok) {
+      clearTimeout(timer);
+      if (!root.classList.contains("theme-wait")) return;
+      if (!ok) show(def); // slow or failed: show the default theme now; theme.js switches when it arrives
+      root.classList.remove("theme-wait");
+    }
+    for (var i = 0; i < links.length; i++) (function (l) {
+      if (l.sheet) l.dataset.state = "ok";
+      l.addEventListener("load", function () { l.dataset.state = "ok"; if (l.dataset.themeCss === want) reveal(true); });
+      l.addEventListener("error", function () { l.dataset.state = "failed"; if (l.dataset.themeCss === want) reveal(false); });
+    })(links[i]);
+    root.dataset.theme = want;
+    if (want === def) return;
+    show(want);
+    // Hide the page briefly until the chosen theme arrives, but never for more than 2.5 seconds.
+    root.classList.add("theme-wait");
+    if (document.querySelector('link[data-theme-css="' + want + '"]').dataset.state === "ok") reveal(true);
+    else timer = setTimeout(function () { reveal(false); }, 2500);
   })();
 </script>
+<style>.theme-wait body{visibility:hidden}</style>
 <script src="/js/theme.js" defer></script>
-</head>
+{#- Web fonts load without blocking the page; each theme falls back to a system font until they arrive. #}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{% for t in site.themes %}{% if t.fonts %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{% for f in t.fonts %}family={{ f }}&{% endfor %}display=swap" media="print" onload="this.media='all'">
+{% endif %}{% endfor %}</head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">

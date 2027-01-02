@@ -35,9 +35,22 @@ npm start        # http://localhost:8080
 - `src/_includes/layouts/` shared HTML (`base.njk`, `post.njk`)
 - `src/css/base.css` structure shared by all themes, plus the switcher
 - `src/css/themes/` one stylesheet per theme (`mac.css`, `pdp.css`, `nordic.css`)
-- `src/js/theme.js` swaps the theme stylesheet and remembers the choice
+- `src/js/theme.js` switches the active theme stylesheet and remembers the choice
 - `src/_data/site.json` blog name, URL, default theme
 - Built at publish time: home, archive, tag pages, `feed.xml`
+
+## Add a theme
+
+1. Add `src/css/themes/<id>.css`. Style the shared classes only; don't `@import` fonts in it.
+2. Add an entry to `themes` in `src/_data/site.json`:
+   ```json
+   { "id": "irix", "label": "SGI IRIX", "fonts": ["Inter:wght@400;600"] }
+   ```
+   `id` must match the file name. `label` is the switcher button text. `fonts` is optional: Google Fonts `family=` values, loaded without blocking the page.
+
+That's it. The layout adds the stylesheet and the switcher button from that list.
+
+How switching works: every theme stylesheet is in the page from the start, but only the active one has `media="all"`; the others download quietly in the background with `media="not all"`. A small script in `base.njk` turns on the reader's saved theme before the page first paints (waiting at most 2.5 seconds, then falling back to the default). `theme.js` keeps the current theme on screen until a newly picked one has loaded, retries a failed stylesheet once, and marks the button if it still fails.
 
 ## First-time GitHub setup
 

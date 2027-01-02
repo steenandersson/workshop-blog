@@ -25,3 +25,6 @@ code{font-family:'IBM Plex Mono',ui-monospace,monospace}
 .seg button{min-height:40px;padding:0 14px;border:0;background:none;color:#ddd;border-radius:8px;font:inherit;cursor:pointer}
 .seg button[aria-pressed=true]{background:#fff;color:#111}
 .switch button:focus-visible{outline:2px solid #7cc8ff;outline-offset:2px}
+.seg button[aria-busy=true]{animation:themepulse 1s ease-in-out infinite alternate}
+.seg button.failed{color:#ff8a80;text-decoration:line-through}
+@keyframes themepulse{to{background:#555;color:#fff}}

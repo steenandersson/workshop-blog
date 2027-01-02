@@ -1,5 +1,4 @@
 /* 1. Mac 128k, 1-bit */
-@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap");
 body{--i1:#fff;--i2:url(#d50);--i3:#000;--i4:url(#d25);color-scheme:light;color:#000;font:17px/1.5 'Pixelify Sans',ui-monospace,monospace;background-color:#fff;background-image:conic-gradient(#000 25%,#fff 0 50%,#000 0 75%,#fff 0);background-size:4px 4px}
 .ill img{image-rendering:pixelated;filter:grayscale(1) contrast(1.4)}
 .mast{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;height:42px;padding:0 max(12px,env(safe-area-inset-left,0px));background:#fff;border-bottom:2px solid #000}

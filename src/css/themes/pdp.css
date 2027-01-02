@@ -1,5 +1,4 @@
 /* 2. PDP-11 front panel */
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap");
 body{--i1:#24101f;--i2:#b0276a;--i3:#ff6b3d;--i4:#5e2c7a;color-scheme:dark;color:#ebe5dc;background:#141114;font:16px/1.7 'IBM Plex Mono',ui-monospace,monospace}
 .mast{display:grid;gap:14px;padding:22px max(5vw,16px) 20px;background:#2b1229;border-bottom:8px solid #b0276a;box-shadow:0 8px 0 #5e2c7a}
 .brand{font:700 clamp(34px,6vw,48px)/1 'Barlow Condensed',sans-serif;color:#fff;text-decoration:none;letter-spacing:.01em}
