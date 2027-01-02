@@ -1,0 +1,155 @@
+/* 1-bit Mac: a System 6 Finder screen. One Mac pixel = 2 CSS px.
+   Built from tools/mac.src.css by tools/mac-icons.mjs (edit the source, then run it).
+   Font: Sysfont by Arne Ekberg, a Chicago revival, SIL Open Font License 1.1 (css/fonts/sysfont-OFL.txt). */
+@font-face{font-family:Sysfont;src:url("../fonts/sysfont.woff2") format("woff2");font-display:swap}
+
+body{
+--i1:#fff;--i2:url(#d50);--i3:#000;--i4:url(#d25);
+--ui:Sysfont,Chicago,Geneva,Verdana,sans-serif;
+--f1:14.583px;--f15:21.875px;--f2:29.167px;--f3:43.75px;
+--mb:40px;--gap:14px;
+--grey:conic-gradient(#000 25%,#fff 0 50%,#000 0 75%,#fff 0);
+color-scheme:light;color:#000;font:var(--f15)/32px var(--ui);
+background-color:#fff;background-image:var(--grey);background-size:4px 4px;
+-webkit-font-smoothing:none;font-smooth:never;
+}
+::selection{background:#000;color:#fff}
+a:focus-visible{outline:2px dotted #000;outline-offset:2px}
+
+/* Rounded screen corners */
+.mast::before,.mast::after,body::before,body::after{content:"";position:fixed;z-index:70;width:10px;height:10px;pointer-events:none;background:ICON_CORNER 0 0/10px 10px no-repeat}
+.mast::before{top:0;left:0}
+.mast::after{top:0;right:0;transform:scaleX(-1)}
+body::before{bottom:0;left:0;transform:scaleY(-1)}
+body::after{bottom:0;right:0;transform:scale(-1,-1)}
+
+/* Menu bar */
+.mast{position:sticky;top:0;z-index:40;display:flex;align-items:stretch;height:var(--mb);padding:0 0 0 14px;background:#fff;border-bottom:2px solid #000;font:var(--f2)/1 var(--ui)}
+.brand{display:flex;align-items:center;padding:0 14px;text-decoration:none}
+.brand span{display:none}
+.logo{display:block;width:18px;height:14px;fill:#000;shape-rendering:crispEdges}
+nav{display:flex}
+nav a{display:flex;align-items:center;padding:0 14px;text-decoration:none;white-space:nowrap}
+nav a span{position:relative;top:1px}
+.brand:hover,.brand:focus-visible,nav a:hover,nav a:focus-visible{background:#000;color:#fff;outline:0}
+.brand:hover .logo,.brand:focus-visible .logo{fill:#fff}
+
+/* Theme switcher, drawn as menu titles at the right of the menu bar */
+.switch{position:fixed;top:0;right:14px;bottom:auto;left:auto;transform:none;z-index:45;width:auto;max-width:none;height:38px;padding:0;background:none;border-radius:0;box-shadow:none;font:var(--f2)/1 var(--ui)}
+.seg{display:flex;height:100%;padding:0;background:none;border-radius:0}
+.seg button{display:flex;align-items:center;gap:8px;min-height:0;height:100%;padding:0 12px;border:0;border-radius:0;background:none;color:#000;font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]::before{content:"";width:16px;height:16px;background:ICON_CHECK 0 0/16px 16px no-repeat}
+.seg button:hover,.seg button:focus-visible{background:#000;color:#fff;outline:0}
+.seg button:hover::before,.seg button:focus-visible::before{filter:invert(1)}
+.seg button.failed{color:#000}
+
+/* Window */
+.win{background:#fff;border:2px solid #000;box-shadow:2px 2px 0 #000}
+.tb{position:relative;display:flex;align-items:center;justify-content:center;height:38px;border-bottom:2px solid #000;background:#fff}
+.tb::after{content:"";position:absolute;left:2px;right:2px;top:6px;height:22px;background:repeating-linear-gradient(#000 0 2px,#fff 2px 4px)}
+.tb::before{content:"";position:absolute;z-index:1;left:16px;top:6px;width:22px;height:22px;background:#fff;border:2px solid #000;box-shadow:0 0 0 2px #fff}
+.tb span{position:relative;z-index:1;max-width:calc(100% - 110px);padding:0 12px;background:#fff;font:var(--f2)/36px var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.finfo{display:flex;justify-content:space-between;align-items:center;gap:24px;height:36px;padding:0 16px;border-bottom:6px double #000;font:var(--f2)/1 var(--ui);white-space:nowrap;overflow:hidden}
+.finfo span{overflow:hidden;text-overflow:ellipsis}
+.wb{padding:22px 28px 30px}
+
+/* Horizontal scroll bar with the size box */
+.sb{display:block;position:absolute;left:0;right:0;bottom:0;height:32px;background:ICON_LEFT 0 0/32px 32px no-repeat,ICON_GROW 100% 0/32px 32px no-repeat,ICON_RIGHT calc(100% - 32px) 0/32px 32px no-repeat,linear-gradient(#000,#000) 0 0/100% 2px no-repeat,#fff}
+
+/* Vertical scroll bar: a real one, drawn like the Finder's */
+.wb::-webkit-scrollbar{width:32px;height:0;background:#fff}
+.wb::-webkit-scrollbar-track{background:linear-gradient(#000,#000) 0 0/2px 100% no-repeat,var(--grey) 0 0/4px 4px,#fff}
+.wb::-webkit-scrollbar-thumb{min-height:32px;background:ICON_THUMB 0 50%/32px 32px no-repeat}
+.wb::-webkit-scrollbar-button{display:none;width:0;height:0}
+.wb::-webkit-scrollbar-button:single-button:vertical:decrement,.wb::-webkit-scrollbar-button:vertical:start:decrement{display:block;width:32px;height:32px;background:ICON_UP 0 0/32px 32px no-repeat}
+.wb::-webkit-scrollbar-button:single-button:vertical:increment,.wb::-webkit-scrollbar-button:vertical:end:increment{display:block;width:32px;height:32px;background:ICON_DOWN 0 0/32px 32px no-repeat}
+.wb::-webkit-scrollbar-button:vertical:start:increment,.wb::-webkit-scrollbar-button:vertical:end:decrement{display:none}
+@supports not selector(::-webkit-scrollbar){.wb{scrollbar-color:#000 #fff}}
+
+/* Content */
+h1{font:var(--f2)/1.25 var(--ui);margin:0 0 8px}
+.intro p{margin:0 0 18px}
+.cards{border-top:2px solid #000}
+.card{display:grid;grid-template-columns:160px minmax(0,1fr);gap:22px;padding:18px 0;border-bottom:2px solid #000}
+.card:not(:has(.ill)){grid-template-columns:minmax(0,1fr)}
+.card .ill{aspect-ratio:5/3;border:2px solid #000}
+.card h2{display:inline;margin:0 0 0 -4px;padding:0 4px;font:var(--f15)/32px var(--ui)}
+.card:hover h2,.card:focus-visible h2{background:#000;color:#fff}
+.card .x{margin:6px 0}
+.meta{margin:0 0 4px;font-size:var(--f1);line-height:20px}
+.more{font-size:var(--f1);text-decoration:underline}
+.ill img{image-rendering:pixelated;filter:grayscale(1) contrast(1.4)}
+.ph h1{font-size:var(--f3);line-height:1.15;margin:6px 0 10px}
+.lede{margin:10px 0 0}
+.hero{aspect-ratio:5/3;border:2px solid #000;margin:22px 0 6px}
+figcaption{font-size:var(--f1);line-height:20px;margin-bottom:18px}
+.body{max-width:44em}
+.body h2{font-size:var(--f2);line-height:1.25;margin:1.3em 0 .3em}
+.body h3{font-size:var(--f15);margin:1.3em 0 .2em}
+blockquote{margin:1.4em 0;padding:14px 18px;border:2px solid #000;box-shadow:2px 2px 0 #000}
+blockquote p{margin:0}
+pre,code{font-family:'IBM Plex Mono',Monaco,ui-monospace,monospace;-webkit-font-smoothing:auto}
+pre{border:2px solid #000;padding:14px 16px;font-size:15px;line-height:1.55}
+:not(pre)>code{font-size:.8em;padding:0 3px;border:2px solid #000}
+.tags li{border:2px solid #000;border-radius:10px;padding:0 10px;font-size:var(--f1);line-height:26px}
+.btn{min-height:44px;border:2px solid #000;border-radius:12px;background:#fff;font:var(--f15)/1 var(--ui)}
+.btn.def{box-shadow:0 0 0 2px #fff,0 0 0 6px #000;border-radius:12px}
+.btn:hover{background:#000;color:#fff}
+.foot{margin:12px auto 0;width:max-content;max-width:calc(100% - 32px);padding:4px 12px;background:#fff;border:2px solid #000;font:var(--f1)/20px var(--ui);text-align:center}
+.foot p{margin:0}
+
+/* Tablet and desktop: the window fills the screen below the menu bar and scrolls inside */
+@media (min-width:700px){
+body{padding-bottom:0}
+.win{display:flex;flex-direction:column;width:min(1000px,calc(100vw - 32px));height:calc(100vh - var(--mb) - var(--gap) - 56px);height:calc(100dvh - var(--mb) - var(--gap) - 56px);min-height:360px;margin:var(--gap) auto 0;padding-bottom:32px}
+.tb,.finfo{flex:none}
+.wb{flex:1 1 auto;min-height:0;overflow-y:scroll;overscroll-behavior:contain}
+}
+@media (min-width:700px) and (max-width:1099px){
+.mast,.switch,.finfo{font-size:var(--f15)}
+.tb span{font-size:var(--f15)}
+nav a,.brand{padding:0 10px}
+.seg button{padding:0 9px;gap:6px}
+}
+
+/* Desktop: disk icons down the right side, like the Finder */
+@media (min-width:1100px){
+body{--ww:min(1100px,calc(100vw - 360px));--dr:max(20px,calc((100vw - var(--ww)) / 4 - 60px))}
+.win{width:var(--ww)}
+.desk{display:flex;flex-direction:column;align-items:center;gap:20px;position:fixed;z-index:1;top:calc(var(--mb) + var(--gap) + 4px);right:var(--dr);width:120px;font-size:0}
+.desk svg,.desk b{display:none}
+.desk span,.desk::before,.desk::after{display:block;width:120px;padding-top:68px;font:var(--f1)/18px var(--ui);text-align:center;white-space:nowrap;background-repeat:no-repeat}
+.desk::before{content:"System Disk";background-image:ICON_FLOPPY,linear-gradient(#fff,#fff);background-position:50% 0,50% 100%;background-size:64px 64px,82px 18px}
+.desk span:nth-child(1)::before{content:"Read Me"}
+.desk span:nth-child(1){background-image:ICON_DOC,linear-gradient(#fff,#fff);background-position:50% 0,50% 100%;background-size:64px 64px,62px 18px}
+.desk span:nth-child(2)::before{content:"Workbench HD"}
+.desk span:nth-child(2){color:#fff;background-image:ICON_HD,linear-gradient(#000,#000);background-position:50% 0,50% 100%;background-size:64px 64px,98px 18px}
+.desk::after{content:"Trash";position:fixed;top:auto;bottom:66px;right:var(--dr);background-image:ICON_TRASH,linear-gradient(#fff,#fff);background-position:50% 0,50% 100%;background-size:64px 64px,44px 18px}
+}
+
+/* Phone: the window is the only thing on the desktop, and the page scrolls */
+@media (max-width:699px){
+body{font-size:18.229px;line-height:28px;padding-bottom:64px}
+.mast{padding-left:6px;font-size:var(--f15)}
+.brand,nav a{padding:0 9px}
+.win{margin:8px 8px 0}
+.tb span{font-size:var(--f15);max-width:calc(100% - 84px)}
+.tb::before{left:12px}
+.finfo{height:30px;padding:0 10px;gap:12px;font-size:var(--f1)}
+.finfo span:nth-child(2){display:none}
+.wb{padding:16px 14px 22px}
+.sb{display:none}
+h1{font-size:var(--f15)}
+.ph h1{font-size:var(--f2)}
+.body h2{font-size:var(--f15)}
+.card{grid-template-columns:96px minmax(0,1fr);gap:14px}
+.card h2{font-size:18.229px;line-height:28px}
+.foot{max-width:calc(100% - 16px);margin-top:10px}
+.switch{top:auto;bottom:0;left:0;right:0;height:auto;padding:0 0 env(safe-area-inset-bottom,0px);background:#fff;border-top:2px solid #000;font-size:var(--f15)}
+.seg{justify-content:center;height:40px}
+.seg button{padding:0 10px;gap:6px}
+}
+@media (max-width:379px){
+.brand,nav a{padding:0 6px}
+.seg button{padding:0 7px}
+}

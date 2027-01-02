@@ -10,7 +10,7 @@ img{max-width:100%;display:block}
 .k1{fill:var(--i1)}.k2{fill:var(--i2)}.k3{fill:var(--i3)}.k4{fill:var(--i4)}
 .card{display:block;text-decoration:none;color:inherit}
 .meta time~span::before{content:"·";margin:0 .45em}
-.bits,.lmp,.desk,.clock,.issue,.sb,.logo{display:none}
+.bits,.lmp,.desk,.clock,.issue,.sb,.logo,.finfo{display:none}
 .win{position:relative}
 pre{overflow-x:auto;margin:1.6em 0}
 code{font-family:'IBM Plex Mono',ui-monospace,monospace}

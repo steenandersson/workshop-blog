@@ -93,6 +93,10 @@
 <p>© {{ page.date | year }} {{ site.title }} · <a href="/feed.xml">RSS</a> · Hosted on GitHub Pages</p>
 </footer>
 
+{#- Finder-style info line (shown by the 1-bit Mac theme only): copied under every window's title bar. #}
+<template id="finfo"><div class="finfo" aria-hidden="true"><span>{{ collections.posts.length }} post{% if collections.posts.length != 1 %}s{% endif %}</span>{% if collections.posts.length %}<span>Updated {{ (collections.posts | first).date | readableDate }}</span>{% endif %}<span>{{ site.issue }}</span></div></template>
+<script>document.querySelectorAll(".win>.tb").forEach(function(tb){tb.after(document.getElementById("finfo").content.cloneNode(true))})</script>
+
 <div class="switch" role="group" aria-label="Theme">
 <div class="seg">
 {% for t in site.themes %}<button type="button" data-theme="{{ t.id }}" aria-pressed="{{ 'true' if t.id == site.defaultTheme else 'false' }}">{{ t.label }}</button>
