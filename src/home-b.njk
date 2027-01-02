@@ -10,7 +10,7 @@ permalink: /home-b/
 <div class="wb hx">
 {% include "hx/options.njk" %}
 <div class="intro"><h1>Projects by topic</h1><p>{{ site.description }}</p></div>
-<nav class="hxB-toc" aria-label="Topics">{% for t in topics %}<a href="#{{ t.id }}">{{ t.name }}</a>{% endfor %}</nav>
+<div class="hxB-toc" role="navigation" aria-label="Topics">{% for t in topics %}<a href="#{{ t.id }}">{{ t.name }}</a>{% endfor %}</div>
 {% for t in topics %}{% set list = collections.posts | projectsFor(t.id, sampleProjects) %}
 <section class="hxB-sec" id="{{ t.id }}" aria-labelledby="tb-{{ t.id }}">
 <header class="hxB-hd">

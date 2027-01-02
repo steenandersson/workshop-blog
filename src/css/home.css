@@ -66,7 +66,7 @@ a.hx-item:hover h3,a.hx-item:focus-visible h3{text-decoration:underline;text-und
 .hxB-grid{display:grid;gap:26px var(--hx-gap);grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
 .hxB-grid>:first-child{grid-column:1/-1}
 @container hx (min-width:540px){
-  .hxB-grid>:first-child{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:center}
+  .hxB-grid>:first-child{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:center}
   .hxB-grid>:first-child .hx-tx{padding:0}
   .hxB-grid>:first-child h3{font-size:1.5em}
   .hxB-grid>:first-child .hx-ab{font-size:1em}
