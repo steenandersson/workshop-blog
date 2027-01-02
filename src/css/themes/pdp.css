@@ -1,13 +1,14 @@
 /* 2. PDP-11: a DEC 11/70 front panel in its rack, with the blog on a yellow sheet glued below it.
    Artwork in ../../img/pdp/ is drawn by tools/make-pdp-art.mjs (original, no photos).
    panel.svg and lights.svg share one 1600 x 520 grid, so the lamp glows sit on the lamps. */
+   After re-running the script, bump the ?v= number on the artwork URLs below so browsers fetch the new files.
 body{--i1:#e9dfc4;--i2:#a3265d;--i3:#e5561a;--i4:#56286f;--ink:#1f1c17;--pen:#1d3f8f;--red:#b2261c;--paper:#f6e07a;
 color-scheme:dark;color:var(--ink);font:17px/1.65 'Courier Prime','Courier New',ui-monospace,monospace;
-background:url(../../img/pdp/cabinet.svg) center top/min(1240px,100%) auto repeat-y,radial-gradient(ellipse 80% 60% at 50% 0,#1d1a1b,#070606 75%) fixed,#070606}
+background:url(../../img/pdp/cabinet.svg?v=3) center top/min(1240px,100%) auto repeat-y,radial-gradient(ellipse 80% 60% at 50% 0,#1d1a1b,#070606 75%) fixed,#070606}
 
 /* ---------- The front panel ---------- */
 .mast{position:relative;width:min(1240px,100%);margin:0 auto;container-type:inline-size;
-background:url(../../img/pdp/lights.svg) 0 0/100% auto no-repeat,url(../../img/pdp/panel.svg) 0 0/100% auto no-repeat;
+background:url(../../img/pdp/lights.svg?v=3) 0 0/100% auto no-repeat,url(../../img/pdp/panel.svg?v=3) 0 0/100% auto no-repeat;
 box-shadow:0 14px 24px -6px rgba(0,0,0,.75)}
 .mast .logo,.mast .lmp,.mast .clock{display:none}
 
@@ -27,7 +28,7 @@ filter:drop-shadow(0 1px 1px rgba(0,0,0,.6));transform:rotate(3deg)}
 /* Nav: four real toggle switches */
 nav{display:grid;grid-template-columns:repeat(4,1fr)}
 nav a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#efe9ee}
-nav a span{order:-1;display:block;white-space:nowrap;font:700 10px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+nav a span{order:-1;display:block;white-space:nowrap;font:700 11px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.07em;text-transform:uppercase}
 .sw{display:block;position:relative;border-radius:3px;background:linear-gradient(#fff5 0,#fff1 45%,#0004 55%,#000a 100%),#a3265d;
 box-shadow:0 0 0 1px #000a,0 7px 6px -2px #000c;transition:transform .12s ease-out}
 nav a:nth-child(even) .sw{background-color:#56286f}
@@ -45,18 +46,18 @@ nav a:focus-visible{outline:2px solid #ffb061;outline-offset:2px}
 .brand{left:57.5%;top:6.2%;font-size:2.1cqw;padding:.55cqw 1.4cqw .5cqw}
 .issue{left:82.5%;top:5.2%;font-size:1.85cqw;padding:.2cqw 1.1cqw .1cqw}
 nav{left:67.5%;top:68.08%;width:15%;height:22.3%}
-nav a span{height:1.375cqw;line-height:1.375cqw;font-size:max(9.5px,.74cqw)}
+nav a span{height:1.375cqw;line-height:1.375cqw;font-size:max(10.5px,.9cqw)}
 .sw{width:1.875cqw;height:3.75cqw;margin-top:.875cqw}
 nav a[aria-current] .sw{transform:translateY(1.25cqw)}
 }
 /* Narrow screens: the whole panel as a picture, with the controls on a strip below it */
 @media(max-width:999.98px){
 .mast{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 18px;padding:calc(32.5% + 18px) 16px 18px;
-background:url(../../img/pdp/lights.svg) 0 0/100% auto no-repeat,url(../../img/pdp/panel.svg) 0 0/100% auto no-repeat,#141013}
+background:url(../../img/pdp/lights.svg?v=3) 0 0/100% auto no-repeat,url(../../img/pdp/panel.svg?v=3) 0 0/100% auto no-repeat,#141013}
 .mast::before{content:"";position:absolute;left:0;right:0;top:32.5%;height:6px;background:linear-gradient(#000c,transparent)}
 nav{flex:1 0 100%;max-width:340px;margin:2px auto 0;padding:0 8px 10px;border-radius:4px;background:linear-gradient(#56286f 0 24px,#0c0809 24px);box-shadow:inset 0 0 0 1px #000,0 1px 0 #ffffff14}
 nav a{min-height:92px;padding-bottom:4px}
-nav a span{height:24px;line-height:24px;font-size:11px}
+nav a span{height:24px;line-height:24px;font-size:13px}
 .sw{width:26px;height:50px;margin-top:10px}
 nav a[aria-current] .sw{transform:translateY(12px)}
 }
@@ -65,7 +66,7 @@ nav a[aria-current] .sw{transform:translateY(12px)}
 main{padding:1px 0}
 .win{position:relative;max-width:860px;width:calc(100% - 150px);margin:54px auto 44px;padding:0;
 background:linear-gradient(90deg,transparent 52px,rgba(200,40,40,.42) 52px 53px,transparent 53px 56px,rgba(200,40,40,.42) 56px 57px,transparent 57px),
-url(../../img/pdp/paper.svg),linear-gradient(170deg,#f9e685,#f3da6b 60%,#eed062);
+url(../../img/pdp/paper.svg?v=3),linear-gradient(170deg,#f9e685,#f3da6b 60%,#eed062);
 background-color:var(--paper);
 box-shadow:inset 0 0 50px rgba(160,110,0,.22),inset 0 0 6px rgba(120,80,0,.25),0 1px 1px rgba(0,0,0,.55),0 8px 16px -4px rgba(0,0,0,.6);
 transform:rotate(-.35deg)}
@@ -138,7 +139,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(0,0,0,.25),0 2
 @media(max-width:700px){
 body{font-size:16px}
 .win{width:calc(100% - 24px);margin:22px auto 30px;transform:none;
-background:linear-gradient(90deg,transparent 22px,rgba(200,40,40,.42) 22px 23px,transparent 23px 26px,rgba(200,40,40,.42) 26px 27px,transparent 27px),url(../../img/pdp/paper.svg),linear-gradient(170deg,#f9e685,#f3da6b 60%,#eed062)}
+background:linear-gradient(90deg,transparent 22px,rgba(200,40,40,.42) 22px 23px,transparent 23px 26px,rgba(200,40,40,.42) 26px 27px,transparent 27px),url(../../img/pdp/paper.svg?v=3),linear-gradient(170deg,#f9e685,#f3da6b 60%,#eed062)}
 .tb{padding:18px 18px 0 38px;font-size:13px}
 .wb{padding:14px 18px 34px 38px}
 .intro h1{font-size:28px}
