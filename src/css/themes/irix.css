@@ -3,7 +3,7 @@ body{
 --f:#b4b7c7;--hi:#e9ebf4;--lo:#6c6f84;--dk:#2a2b36;--tt:#7487b8;--tth:#a9b7dc;--ttl:#48598a;--well:#f1f2f6;--ln:#1f3d96;
 --i1:#7487b8;--i2:#b4b7c7;--i3:#3d9a52;--i4:#e0c25a;
 color-scheme:light;color:#15151d;font:15px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;
-background:radial-gradient(120% 90% at 22% 8%,#6f8db0 0,rgba(111,141,176,0) 62%),linear-gradient(#4f6d90,#22344e) fixed;background-color:#34506f;
+background:radial-gradient(120% 90% at 22% 8%,#6f8db0 0,rgba(111,141,176,0) 62%),linear-gradient(#4f6d90,#22344e);background-attachment:fixed;background-color:#34506f;
 padding-top:18px}
 code,pre{font-family:"IBM Plex Mono",Courier,ui-monospace,monospace}
 a{color:var(--ln)}
@@ -125,12 +125,12 @@ body{padding-bottom:30px}
 }
 /* Phones: just the window on a plain desktop, frame slimmed down. */
 @media(max-width:600px){
-body{padding-top:8px;background:linear-gradient(#4f6d90,#22344e) fixed}
+body{padding-top:8px;background:linear-gradient(#4f6d90,#22344e) fixed #34506f}
 .mast,.win,.foot{width:calc(100% - 12px)}
 .mast{padding:4px;margin-bottom:8px}
 .brand,nav a{min-height:40px;padding:0 10px;flex:1 1 auto;justify-content:center}
-.brand{flex-basis:100%}
-.win{padding:4px;margin-bottom:10px;background-size:0 0;min-height:0}
+.brand{flex-basis:100%;min-height:34px}
+.win{padding:4px;margin-bottom:10px;background-size:0 0;min-height:calc(100svh - 200px)}
 .tb{height:30px}
 .wb{padding:16px 34px 20px 14px}
 .sb{top:40px;right:6px;bottom:6px;width:18px}
