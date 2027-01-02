@@ -1,0 +1,24 @@
+{#- Post footer: how to comment (GitHub issue) and suggest edits (pull request).
+    Links are built from site.repo and this post's source file. -#}
+{%- set gh = "https://github.com/" + site.repo -%}
+{%- set src = page.inputPath | replace("./", "") -%}
+{%- set postUrl = site.url + (page.url | replace("/", "", 1)) -%}
+{%- set issueTitle = "Comment: " + title -%}
+{%- set issueBody = "Post: " + postUrl + "\n\nWrite your comment, question or tip below.\n\n" -%}
+<aside class="talk" aria-labelledby="talk-h">
+<h2 id="talk-h">Comments and corrections</h2>
+<div class="talk-g">
+<section>
+<h3>Leave a comment</h3>
+<p>Comments live on GitHub. Open an issue about this post with a question, a tip or a photo of your own build. You'll need a free GitHub account.</p>
+<p class="talk-a"><a class="btn" href="{{ gh }}/issues/new?title={{ issueTitle | urlencode }}&amp;body={{ issueBody | urlencode }}">Comment on GitHub</a>
+<a class="talk-l" href="{{ gh }}/issues?q={{ ('is:issue in:title "' + title + '"') | urlencode }}">Read comments</a></p>
+</section>
+<section>
+<h3>Suggest an edit</h3>
+<p>Spotted a wrong measurement, a missing step or a better way to do it? Edit this post on GitHub and send a pull request. GitHub makes your own copy and walks you through it.</p>
+<p class="talk-a"><a class="btn" href="{{ gh }}/edit/{{ site.branch }}/{{ src }}">Suggest an edit</a>
+<a class="talk-l" href="{{ gh }}/blob/{{ site.branch }}/{{ src }}">View source</a></p>
+</section>
+</div>
+</aside>

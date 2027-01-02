@@ -3,6 +3,8 @@
   "description": "Notes on making things: keyboards, old computers and small software.",
   "author": "Steen",
   "url": "https://steenandersson.github.io/workshop-blog/",
+  "repo": "steenandersson/workshop-blog",
+  "branch": "main",
   "issue": "Winter 2026",
   "themes": [
     {

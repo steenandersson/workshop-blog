@@ -16,6 +16,7 @@ layout: layouts/base.njk
 <div class="body">
 {{ content | safe }}
 <ul class="tags">{% for t in tags | withoutPosts %}<li><a href="/tags/{{ t | slugify }}/">{{ t }}</a></li>{% endfor %}</ul>
+{% include "talk.njk" %}
 <div class="pf">
 <a class="btn def" href="/">All posts</a>
 {% set prev = collections.posts | getPreviousCollectionItem %}{% set next = collections.posts | getNextCollectionItem %}
