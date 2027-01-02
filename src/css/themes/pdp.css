@@ -1,7 +1,7 @@
 /* 2. PDP-11: a DEC 11/70 front panel in its rack, with the blog on a yellow sheet glued below it.
    Artwork in ../../img/pdp/ is drawn by tools/make-pdp-art.mjs (original, no photos).
-   panel.svg and lights.svg share one 1600 x 520 grid, so the lamp glows sit on the lamps. */
-   After re-running the script, bump the ?v= number on the artwork URLs below so browsers fetch the new files.
+   panel.svg and lights.svg share one 1600 x 520 grid, so the lamp glows sit on the lamps.
+   After re-running the script, bump the ?v= number on the artwork URLs below so browsers fetch the new files. */
 body{--i1:#e9dfc4;--i2:#a3265d;--i3:#e5561a;--i4:#56286f;--ink:#1f1c17;--pen:#1d3f8f;--red:#b2261c;--paper:#f6e07a;
 color-scheme:dark;color:var(--ink);font:17px/1.65 'Courier Prime','Courier New',ui-monospace,monospace;
 background:url(../../img/pdp/cabinet.svg?v=3) center top/min(1240px,100%) auto repeat-y,radial-gradient(ellipse 80% 60% at 50% 0,#1d1a1b,#070606 75%) fixed,#070606}
