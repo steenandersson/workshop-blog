@@ -107,10 +107,7 @@ html:not([data-theme]) .hxC-tile,html[data-theme=mac] .hxC-tile{box-shadow:3px 3
 html:not([data-theme]) .hxC-tile[aria-pressed=true],html[data-theme=mac] .hxC-tile[aria-pressed=true]{outline:0;background:#000;color:#fff}
 html:not([data-theme]) .hx-opt a[aria-current],html[data-theme=mac] .hx-opt a[aria-current]{background:#000;color:#fff;box-shadow:none}
 
-/* PDP-11 */
-html[data-theme=pdp] .hx h3,html[data-theme=pdp] .hxC-nm{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.01em}
-html[data-theme=pdp] .hx-item h3{font-size:1.35em}
-html[data-theme=pdp] .hx-rows h3{font-size:1.15em}
+/* PDP-11: titles use the sheet's own typewriter face (inherited) */
 
 /* Scandi editorial: no boxes, more air, serif titles */
 html[data-theme=nordic] .hx{--hx-line:1px solid #d8d1c6;--hx-gap:32px}
