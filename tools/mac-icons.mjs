@@ -153,13 +153,15 @@ const DOC = grid(`
 // Hard disk, shown opened (filled with grey) because its window is open.
 const HD = (() => {
   const g = Array.from({ length: 32 }, () => Array(32).fill(" "));
-  for (let y = 9; y <= 22; y++) for (let x = 1; x <= 30; x++) {
-    const edge = y === 9 || y === 22 || x === 1 || x === 30;
+  for (let y = 6; y <= 24; y++) for (let x = 2; x <= 29; x++) {
+    const edge = y === 6 || y === 24 || x === 2 || x === 29;
     g[y][x] = edge ? "X" : ((x + y) % 2 ? "X" : ".");
   }
-  for (let x = 2; x <= 29; x++) g[23][x] = "X"; // base shadow
-  for (let x = 4; x <= 9; x++) { g[19][x] = "."; g[18][x] = "X"; g[20][x] = "X"; }
-  g[19][3] = "X"; g[19][10] = "X";
+  for (let x = 3; x <= 30; x++) g[25][x] = "X"; // shadow
+  for (let y = 7; y <= 25; y++) g[y][30] = "X";
+  for (let x = 5; x <= 26; x++) { g[18][x] = "X"; g[19][x] = "."; g[20][x] = "X"; } // drive slot
+  g[19][5] = "X"; g[19][26] = "X";
+  for (let x = 5; x <= 7; x++) { g[22][x] = "X"; } // light
   return g.map((r) => r.join(""));
 })();
 
