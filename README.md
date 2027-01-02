@@ -57,3 +57,7 @@ How switching works: every theme stylesheet is in the page from the start, but o
 1. In the repo, Settings > Pages > Source: **GitHub Actions**.
 2. Set `url` in `src/_data/site.json` to the live address (used by the feed).
 3. For a `<user>.github.io` repo or a custom domain, add a repository variable `PATH_PREFIX` set to `/`.
+
+## Credits
+
+The 1-bit Mac theme uses [Sysfont](https://github.com/MadeByArne/sysfont) by Arne Ekberg, a revival of Susan Kare's Chicago, under the SIL Open Font License 1.1 (`src/css/fonts/sysfont-OFL.txt`). Its icons are pixel grids in `tools/mac-icons.mjs`; edit `tools/mac.src.css` and run `node tools/mac-icons.mjs tools/mac.src.css src/css/themes/mac.css`.
