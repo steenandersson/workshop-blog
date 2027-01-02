@@ -45,12 +45,15 @@ function offLamp(x, y) {
 function paddle(x, y, color, up) {
   const w = 30, h = 60;
   const top = up ? y - 6 : y + 8;
-  return `<g transform="translate(${x - w / 2} 0)">
+  const jx = r2((rnd() - 0.5) * 1.6), rot = r2((rnd() - 0.5) * 1.4), tone = r2(rnd() * 0.1);
+  return `<g transform="translate(${x - w / 2 + jx} 0) rotate(${rot} ${w / 2} ${y + 30})">
 <rect x="-3" y="${y - 10}" width="${w + 6}" height="${h + 24}" rx="3" fill="#060405"/>
 <rect x="1" y="${top + h - 2}" width="${w - 2}" height="12" rx="2" fill="#000" opacity=".55" filter="url(#soft)"/>
 <rect x="0" y="${top}" width="${w}" height="${h}" rx="3.5" fill="${color}"/>
 <rect x="0" y="${top}" width="${w}" height="${h}" rx="3.5" fill="url(${up ? "#padUp" : "#padDown"})"/>
 <rect x="2" y="${top + (up ? 2 : h - 7)}" width="${w - 4}" height="3" rx="1.5" fill="#fff" opacity="${up ? 0.28 : 0.12}"/>
+<rect x="0" y="${top}" width="${w}" height="${h}" rx="3.5" fill="${rnd() < 0.5 ? "#000" : "#fff"}" opacity="${tone}"/>
+<rect x="${w * 0.62}" y="${top + 3}" width="3" height="${h - 6}" rx="1.5" fill="#fff" opacity=".07"/>
 <rect x="0" y="${top}" width="${w}" height="${h}" rx="3.5" fill="none" stroke="#000" stroke-opacity=".6"/></g>`;
 }
 
@@ -99,6 +102,7 @@ function scratches(n, x0, y0, x1, y1) {
 const defs = `
 <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 -1.6 1.15"/></filter>
 <filter id="brushed" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 -.3"/></filter>
+<filter id="lens" x="0" y="0" width="100%" height="100%"><feGaussianBlur stdDeviation=".5"/></filter>
 <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
 <filter id="softer" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
 <linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#6d7075"/><stop offset=".35" stop-color="#b9bcc1"/><stop offset=".6" stop-color="#9a9da2"/><stop offset="1" stop-color="#55585c"/></linearGradient>
@@ -107,7 +111,7 @@ const defs = `
 <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".15" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
 <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1012"/><stop offset="1" stop-color="#070405"/></linearGradient>
 <linearGradient id="sheen" x1="0" y1="0" x2="1" y2=".55"><stop offset=".18" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".07"/><stop offset=".36" stop-color="#fff" stop-opacity=".02"/><stop offset=".44" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset=".74" stop-color="#fff" stop-opacity=".035"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<radialGradient id="light" cx=".3" cy=".05" r="1.05"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+<radialGradient id="light" cx=".3" cy=".05" r="1.05"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></radialGradient>
 <radialGradient id="lampOff" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#4a2119"/><stop offset=".7" stop-color="#2a110d"/><stop offset="1" stop-color="#120605"/></radialGradient>
 <linearGradient id="padUp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".45" stop-color="#fff" stop-opacity=".05"/><stop offset=".55" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
 <linearGradient id="padDown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".45" stop-color="#000" stop-opacity=".2"/><stop offset=".55" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>
@@ -119,6 +123,7 @@ function panel() {
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
 <defs>${defs}</defs>
 <rect width="${W}" height="${H}" fill="#0a0809"/>
+<g filter="url(#lens)">
 <rect x="${EAR}" y="0" width="${W - 2 * EAR}" height="${H}" fill="url(#face)"/>`;
 
   // Logo band: magenta with the purple block, DEC logo and model name.
@@ -174,6 +179,9 @@ function panel() {
   s += `<rect x="66" y="116" width="1468" height="222" rx="4" fill="url(#sheen)"/>
 <rect x="66" y="116" width="1468" height="3" fill="#fff" opacity=".07"/>
 <rect x="66" y="335" width="1468" height="3" fill="#000" opacity=".5"/>`;
+  s += `<ellipse cx="1010" cy="150" rx="260" ry="26" fill="#fff" opacity=".05" filter="url(#softer)"/>
+<ellipse cx="300" cy="300" rx="90" ry="30" fill="#fff" opacity=".025" filter="url(#softer)" transform="rotate(-12 300 300)"/>`;
+  for (let i = 0; i < 7; i++) s += `<ellipse cx="${r2(120 + rnd() * 1380)}" cy="${r2(150 + rnd() * 160)}" rx="${r2(10 + rnd() * 14)}" ry="${r2(7 + rnd() * 9)}" fill="#fff" opacity="${r2(0.015 + rnd() * 0.025)}" filter="url(#soft)"/>`;
   s += dust(260, 70, 120, 1530, 334);
   s += scratches(18, 80, 120, 1500, 330);
 
@@ -211,8 +219,10 @@ function panel() {
   s += `<rect x="${EAR}" y="0" width="8" height="${H}" fill="#000" opacity=".5"/><rect x="${W - EAR - 8}" y="0" width="8" height="${H}" fill="#000" opacity=".5"/>
 <rect x="${EAR}" y="${H - 14}" width="${W - 2 * EAR}" height="14" fill="#060405"/>
 <rect x="${EAR}" y="${H - 14}" width="${W - 2 * EAR}" height="1.5" fill="#fff" opacity=".06"/>
+</g>
+<rect width="${W}" height="${H}" fill="#4a3210" opacity=".07"/>
 <rect width="${W}" height="${H}" fill="url(#light)"/>
-<rect width="${W}" height="${H}" filter="url(#grain)" opacity=".13"/>
+<rect width="${W}" height="${H}" filter="url(#grain)" opacity=".2"/>
 </svg>`;
   return s;
 }

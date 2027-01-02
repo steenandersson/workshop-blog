@@ -27,7 +27,7 @@ filter:drop-shadow(0 1px 1px rgba(0,0,0,.6));transform:rotate(3deg)}
 /* Nav: four real toggle switches */
 nav{display:grid;grid-template-columns:repeat(4,1fr)}
 nav a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#efe9ee}
-nav a span{order:-1;display:block;white-space:nowrap;font:700 10px/1 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+nav a span{order:-1;display:block;white-space:nowrap;font:700 10px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.02em;text-transform:uppercase}
 .sw{display:block;position:relative;border-radius:3px;background:linear-gradient(#fff5 0,#fff1 45%,#0004 55%,#000a 100%),#a3265d;
 box-shadow:0 0 0 1px #000a,0 7px 6px -2px #000c;transition:transform .12s ease-out}
 nav a:nth-child(even) .sw{background-color:#56286f}
@@ -45,7 +45,7 @@ nav a:focus-visible{outline:2px solid #ffb061;outline-offset:2px}
 .brand{left:57.5%;top:6.2%;font-size:2.1cqw;padding:.55cqw 1.4cqw .5cqw}
 .issue{left:82.5%;top:5.2%;font-size:1.85cqw;padding:.2cqw 1.1cqw .1cqw}
 nav{left:67.5%;top:68.08%;width:15%;height:22.3%}
-nav a span{height:1.375cqw;line-height:1.375cqw;font-size:max(10px,.78cqw)}
+nav a span{height:1.375cqw;line-height:1.375cqw;font-size:max(9.5px,.74cqw)}
 .sw{width:1.875cqw;height:3.75cqw;margin-top:.875cqw}
 nav a[aria-current] .sw{transform:translateY(1.25cqw)}
 }
