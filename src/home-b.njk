@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+title: Home option B
+permalink: /home-b/
+---
+<link rel="stylesheet" href="{{ '/css/home.css' | v }}">
+{# Option B: one section per topic, newest project featured large, the rest beside it. #}
+<section class="win" aria-label="Projects by topic">
+<div class="tb"><span>{{ site.title }}</span></div>
+<div class="wb hx">
+{% include "hx/options.njk" %}
+<div class="intro"><h1>Projects by topic</h1><p>{{ site.description }}</p></div>
+<nav class="hxB-toc" aria-label="Topics">{% for t in topics %}<a href="#{{ t.id }}">{{ t.name }}</a>{% endfor %}</nav>
+{% for t in topics %}{% set list = collections.posts | projectsFor(t.id, sampleProjects) %}
+<section class="hxB-sec" id="{{ t.id }}" aria-labelledby="tb-{{ t.id }}">
+<header class="hxB-hd">
+<h2 id="tb-{{ t.id }}">{{ t.name }}</h2>
+<a class="hx-more" href="/topics/{{ t.id }}/">All {{ list.length }}</a>
+<p class="hx-blurb">{{ t.blurb }}</p>
+</header>
+<div class="hxB-grid">
+{% for p in list | head(4) %}{% include "hx/item.njk" %}
+{% else %}<p class="hx-none">Nothing here yet.</p>{% endfor %}
+</div>
+</section>
+{% endfor %}
+</div>
+<i class="sb" aria-hidden="true"></i>
+</section>

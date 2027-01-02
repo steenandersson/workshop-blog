@@ -1,0 +1,131 @@
+/* Home page options (A, B, C) and topic pages.
+   Colours and fonts come from the active theme: lines use currentColor, so every theme
+   (including new ones) gets a sensible look. The blocks at the end fine-tune known themes. */
+
+.hx{
+  container:hx/inline-size;
+  --hx-line:1px solid color-mix(in srgb,currentColor 28%,transparent);
+  --hx-soft:color-mix(in srgb,currentColor 72%,transparent);
+  --hx-fill:color-mix(in srgb,currentColor 7%,transparent);
+  --hx-gap:22px;
+}
+.hx a{color:inherit;text-decoration:none}
+.hx h2,.hx h3{margin:0}
+.hx .k1{fill:var(--i1,#d9dce3)}.hx .k2{fill:var(--i2,#9aa6b8)}.hx .k3{fill:var(--i3,#4f6a8f)}.hx .k4{fill:var(--i4,#c5b9a6)}
+
+/* Option switcher strip (temporary, until one option is picked) */
+.hx-opt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 22px;padding:8px 10px;border:var(--hx-line);font-size:14px}
+.hx-opt span{margin-right:4px;color:var(--hx-soft)}
+.hx-opt a{padding:4px 10px;border:var(--hx-line);min-height:32px;display:inline-flex;align-items:center}
+.hx-opt a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 currentColor}
+
+/* Shared pieces */
+.hx-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--hx-fill)}
+.hx-img img,.hx-img svg{display:block;width:100%;height:100%;object-fit:cover}
+.hx-badge{position:absolute;left:8px;top:8px;padding:1px 8px;font-size:12px;line-height:1.6;letter-spacing:.04em;text-transform:uppercase;background:Canvas;color:CanvasText;border:1px solid currentColor}
+.hx-item{display:block}
+.hx-tx{padding-top:10px}
+.hx-kick{margin:0 0 4px;font-size:13px;color:var(--hx-soft)}
+.hx-kick>*+*::before{content:"·";margin:0 .45em}
+.hx-item h3{font-size:1.15em;line-height:1.2;font-weight:700}
+.hx-ab{margin:6px 0 0;font-size:.92em;line-height:1.5;color:var(--hx-soft)}
+a.hx-item:hover h3,a.hx-item:focus-visible h3{text-decoration:underline;text-underline-offset:3px}
+.hx-blurb{margin:0;color:var(--hx-soft)}
+.hx-count{margin:4px 0 0;font-size:13px;color:var(--hx-soft)}
+.hx-more{display:inline-flex;align-items:center;min-height:40px;font-size:14px;font-weight:600;text-decoration:underline!important;text-underline-offset:3px}
+.hx-more::after{content:" →";white-space:pre}
+.hx-none{color:var(--hx-soft);font-style:italic}
+.hx-grid{display:grid;gap:28px var(--hx-gap);grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.hx-item[hidden]{display:none}
+
+/* Option A: topic shelves */
+.hxA{display:grid;gap:var(--hx-gap)}
+@container hx (min-width:560px){.hxA{grid-template-columns:1fr 1fr}}
+.hxA-t{display:flex;flex-direction:column;border:var(--hx-line)}
+.hxA-cover{display:block;border-bottom:var(--hx-line)}
+.hxA-cover .hx-img{aspect-ratio:16/8}
+.hxA-b{display:flex;flex-direction:column;flex:1;padding:14px 16px 8px}
+.hxA-b h2{font-size:1.55em;line-height:1.1;margin-bottom:4px}
+.hx-rows{list-style:none;margin:12px 0 0;padding:0;flex:1}
+.hx-rows li{border-top:var(--hx-line);padding:10px 0}
+.hx-rows .hx-item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+.hx-rows .hx-img{aspect-ratio:1}
+.hx-rows .hx-tx{padding:0}
+.hx-rows .hx-kick{display:none}
+.hx-rows h3{font-size:1em}
+.hx-rows .hx-ab{margin-top:3px;font-size:.85em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hx-rows .hx-badge{display:none}
+
+/* Option B: a section per topic */
+.hxB-toc{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 8px;font-size:15px}
+.hxB-toc a{min-height:40px;display:inline-flex;align-items:center;text-decoration:underline!important;text-underline-offset:3px}
+.hxB-sec{padding:26px 0 30px;border-top:var(--hx-line);scroll-margin-top:60px}
+.hxB-hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;margin-bottom:16px}
+.hxB-hd h2{font-size:1.8em;line-height:1.1}
+.hxB-hd .hx-blurb{flex-basis:100%;order:3}
+.hxB-grid{display:grid;gap:26px var(--hx-gap);grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.hxB-grid>:first-child{grid-column:1/-1}
+@container hx (min-width:540px){
+  .hxB-grid>:first-child{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:center}
+  .hxB-grid>:first-child .hx-tx{padding:0}
+  .hxB-grid>:first-child h3{font-size:1.5em}
+  .hxB-grid>:first-child .hx-ab{font-size:1em}
+}
+
+/* Option C: filter tiles + catalogue */
+.hxC-f{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 26px}
+@container hx (min-width:620px){.hxC-f{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.hxC-tile{display:grid;grid-template-rows:auto auto auto 1fr;border:var(--hx-line);padding:0 0 10px;cursor:pointer}
+.hxC-pic{display:block;aspect-ratio:16/9;overflow:hidden;border-bottom:var(--hx-line);margin-bottom:8px}
+.hxC-pic svg{display:block;width:100%;height:100%}
+.hxC-nm,.hxC-ct,.hxC-bl{padding:0 10px}
+.hxC-nm{font-weight:700;line-height:1.2}
+.hxC-ct{font-size:13px;color:var(--hx-soft)}
+.hxC-bl{font-size:13px;line-height:1.4;color:var(--hx-soft);margin-top:4px}
+.hxC-tile:hover .hxC-nm{text-decoration:underline}
+.hxC-tile[aria-pressed=true]{outline:3px solid currentColor;outline-offset:-3px}
+@container hx (max-width:420px){.hxC-bl{display:none}}
+.hxC-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 16px;padding-top:18px;border-top:var(--hx-line)}
+.hxC-h{font-size:1.6em}
+.hxC-h span{font-size:.6em;color:var(--hx-soft)}
+.hxC-all{font:inherit;font-size:14px;color:inherit;background:none;border:var(--hx-line);min-height:40px;padding:0 14px;cursor:pointer}
+.hxC-all[hidden]{display:none}
+
+/* ---- Theme tuning ---- */
+
+/* 1-bit Mac (also the default before the theme script runs): pure black and white */
+html:not([data-theme]) .hx,html[data-theme=mac] .hx{--hx-line:2px solid #000;--hx-soft:#000;--hx-fill:#fff}
+html:not([data-theme]) .hx-img,html[data-theme=mac] .hx-img{border:2px solid #000}
+html:not([data-theme]) .hxA-cover .hx-img,html[data-theme=mac] .hxA-cover .hx-img,
+html:not([data-theme]) .hxC-pic,html[data-theme=mac] .hxC-pic{border:0}
+html:not([data-theme]) .hxC-pic,html[data-theme=mac] .hxC-pic{border-bottom:2px solid #000}
+html:not([data-theme]) .hx-img img,html[data-theme=mac] .hx-img img{image-rendering:pixelated;filter:grayscale(1) contrast(1.4)}
+html:not([data-theme]) .hx-badge,html[data-theme=mac] .hx-badge{background:#000;color:#fff;border-color:#000}
+html:not([data-theme]) a.hx-item:hover h3,html[data-theme=mac] a.hx-item:hover h3{text-decoration:none;background:#000;color:#fff;box-shadow:0 0 0 3px #000}
+html:not([data-theme]) .hxA-t,html[data-theme=mac] .hxA-t,
+html:not([data-theme]) .hxC-tile,html[data-theme=mac] .hxC-tile{box-shadow:3px 3px 0 #000}
+html:not([data-theme]) .hxC-tile[aria-pressed=true],html[data-theme=mac] .hxC-tile[aria-pressed=true]{outline:0;background:#000;color:#fff}
+html:not([data-theme]) .hx-opt a[aria-current],html[data-theme=mac] .hx-opt a[aria-current]{background:#000;color:#fff;box-shadow:none}
+
+/* PDP-11 */
+html[data-theme=pdp] .hx h3,html[data-theme=pdp] .hxC-nm{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.01em}
+html[data-theme=pdp] .hx-item h3{font-size:1.35em}
+html[data-theme=pdp] .hx-rows h3{font-size:1.15em}
+
+/* Scandi editorial: no boxes, more air, serif titles */
+html[data-theme=nordic] .hx{--hx-line:1px solid #d8d1c6;--hx-gap:32px}
+html[data-theme=nordic] .hx h3,html[data-theme=nordic] .hxC-nm{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
+html[data-theme=nordic] .hx-item h3{font-size:1.5em}
+html[data-theme=nordic] .hx-rows h3{font-size:1.25em}
+html[data-theme=nordic] .hxC-nm{font-size:1.35em}
+html[data-theme=nordic] .hxA-t{border:0}
+html[data-theme=nordic] .hxA-cover{border:0}
+html[data-theme=nordic] .hxA-b{padding:18px 0 0}
+html[data-theme=nordic] .hx-opt{justify-content:center;border-width:1px 0}
+html[data-theme=nordic] .hx-badge{background:#f3f0ea;color:#26241f;border-color:#d8d1c6}
+html[data-theme=nordic] .hxB-toc{justify-content:center}
+html[data-theme=nordic] .hxC-tile{border:0;padding:0}
+html[data-theme=nordic] .hxC-pic{border:0;margin-bottom:12px}
+html[data-theme=nordic] .hxC-nm,html[data-theme=nordic] .hxC-ct,html[data-theme=nordic] .hxC-bl{padding:0}
+html[data-theme=nordic] .hxC-tile[aria-pressed=true] .hxC-nm{text-decoration:underline;text-underline-offset:5px}
+html[data-theme=nordic] .hxC-tile[aria-pressed=true]{outline:0}

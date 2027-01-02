@@ -1,0 +1,1 @@
+<figure class="hx-img">{% if p.image %}<img src="{{ p.image }}" alt="{{ p.imageAlt }}" loading="lazy">{% else %}{% include "art/" + p.art + ".svg" %}{% endif %}{% if p.sample %}<span class="hx-badge">Sample</span>{% endif %}</figure>

@@ -3,6 +3,7 @@ import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import site from "./src/_data/site.json" with { type: "json" };
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import topics from "./src/_data/topics.json" with { type: "json" };
 
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
@@ -57,6 +58,23 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("readMinutes", (html) =>
     Math.max(1, Math.round(String(html).replace(/<[^>]+>/g, " ").split(/\s+/).length / 220))
   );
+  // Home page topic index: real posts with a `topic` in their front matter, then
+  // any placeholder entries from src/_data/sampleProjects.json (delete that file to drop them).
+  eleventyConfig.addFilter("projectsFor", (posts, topicId, samples) => {
+    const art = (id) => (topics.find((t) => t.id === id) || topics[0]).art;
+    const real = (posts || [])
+      .filter((p) => p.data.topic && (!topicId || p.data.topic === topicId))
+      .map((p) => ({
+        title: p.data.title, url: p.url, date: p.date, topic: p.data.topic,
+        abstract: p.data.abstract || p.data.lede, image: p.data.thumb || p.data.image,
+        imageAlt: p.data.imageAlt || "", art: p.data.art || art(p.data.topic), sample: false
+      }));
+    const fake = (samples || [])
+      .filter((s) => !topicId || s.topic === topicId)
+      .map((s) => ({ ...s, art: s.art || art(s.topic), sample: true }));
+    return [...real, ...fake];
+  });
+  eleventyConfig.addFilter("topicName", (id) => (topics.find((t) => t.id === id) || {}).name || id);
   // Day and month as binary lamps (used by the PDP-11 theme, hidden in the others).
   eleventyConfig.addFilter("bitLamps", (d) => {
     const x = new Date(d);

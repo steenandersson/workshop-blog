@@ -1,0 +1,11 @@
+[
+  { "topic": "work", "title": "Sample: a product review ritual", "abstract": "Placeholder project to show the layout. A real post would explain what the project was, why it mattered and what you learned.", "art": "work-board" },
+  { "topic": "work", "title": "Sample: notes on a team offsite", "abstract": "Placeholder abstract. Two or three sentences that tell a reader whether this one is worth their time.", "art": "work-desk" },
+  { "topic": "carpentry", "title": "Sample: a workbench with a leg vise", "abstract": "Placeholder project. A build guide would go here, with the cut list, the joinery and the mistakes worth sharing.", "art": "carp-bench" },
+  { "topic": "carpentry", "title": "Sample: a three-legged stool", "abstract": "Placeholder abstract for a small furniture build. Swap in a photo of the finished piece.", "art": "carp-stool" },
+  { "topic": "carpentry", "title": "Sample: a dovetailed box", "abstract": "Placeholder abstract. Good for showing how a short project reads next to a long one.", "art": "carp-box" },
+  { "topic": "technology", "title": "Sample: a keyboard rebuild", "abstract": "Placeholder project. A real post would cover the parts, the wiring and the firmware.", "art": "tech-keys" },
+  { "topic": "technology", "title": "Sample: a home server refresh", "abstract": "Placeholder abstract for a hardware project. Replace with a real build when it's written up.", "art": "tech-board" },
+  { "topic": "other", "title": "Sample: a weekend trip", "abstract": "Placeholder abstract for anything that isn't work, wood or wires.", "art": "other-peaks" },
+  { "topic": "other", "title": "Sample: a good cup of coffee", "abstract": "Placeholder abstract. Short posts work here too.", "art": "other-cup" }
+]

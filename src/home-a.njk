@@ -1,0 +1,32 @@
+---
+layout: layouts/base.njk
+title: Home option A
+permalink: /home-a/
+---
+<link rel="stylesheet" href="{{ '/css/home.css' | v }}">
+{# Option A: a tile per topic with a cover picture and its latest three projects. #}
+<section class="win" aria-label="Projects by topic">
+<div class="tb"><span>{{ site.title }}</span></div>
+<div class="wb hx">
+{% include "hx/options.njk" %}
+<div class="intro"><h1>Projects by topic</h1><p>{{ site.description }}</p></div>
+<div class="hxA">
+{% for t in topics %}{% set list = collections.posts | projectsFor(t.id, sampleProjects) %}
+<section class="hxA-t" aria-labelledby="ta-{{ t.id }}">
+<a class="hxA-cover" href="/topics/{{ t.id }}/" tabindex="-1" aria-hidden="true">{% set cov = list[0] %}{% set p = { image: (cov.image if (cov and not cov.sample) else null), imageAlt: "", art: t.art } %}{% include "hx/thumb.njk" %}</a>
+<div class="hxA-b">
+<h2 id="ta-{{ t.id }}"><a href="/topics/{{ t.id }}/">{{ t.name }}</a></h2>
+<p class="hx-blurb">{{ t.blurb }}</p>
+<p class="hx-count">{{ list.length }} project{% if list.length != 1 %}s{% endif %}</p>
+<ul class="hx-rows">
+{% for p in list | head(3) %}<li>{% include "hx/item.njk" %}</li>
+{% else %}<li class="hx-none">Nothing here yet.</li>{% endfor %}
+</ul>
+<a class="hx-more" href="/topics/{{ t.id }}/">All {{ t.name }}</a>
+</div>
+</section>
+{% endfor %}
+</div>
+</div>
+<i class="sb" aria-hidden="true"></i>
+</section>

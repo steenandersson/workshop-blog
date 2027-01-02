@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+title: Home option C
+permalink: /home-c/
+---
+<link rel="stylesheet" href="{{ '/css/home.css' | v }}">
+{# Option C: four topic tiles that filter one catalogue of every project. #}
+{% set all = collections.posts | projectsFor(null, sampleProjects) %}
+<section class="win" aria-label="Project catalogue">
+<div class="tb"><span>{{ site.title }}</span></div>
+<div class="wb hx">
+{% include "hx/options.njk" %}
+<div class="intro"><h1>Project catalogue</h1><p>{{ site.description }}</p></div>
+<div class="hxC-f" role="group" aria-label="Filter by topic">
+{% for t in topics %}{% set list = collections.posts | projectsFor(t.id, sampleProjects) %}
+<a class="hxC-tile" href="/topics/{{ t.id }}/" data-hx-filter="{{ t.id }}">
+<span class="hxC-pic">{% include "art/" + t.art + ".svg" %}</span>
+<span class="hxC-nm">{{ t.name }}</span>
+<span class="hxC-ct">{{ list.length }} project{% if list.length != 1 %}s{% endif %}</span>
+<span class="hxC-bl">{{ t.blurb }}</span>
+</a>
+{% endfor %}</div>
+<div class="hxC-bar"><h2 class="hxC-h" aria-live="polite">All projects <span>({{ all.length }})</span></h2><button type="button" class="hxC-all" data-hx-filter="" hidden>Show all</button></div>
+<div class="hx-grid">
+{% set showTopic = true %}{% for p in all %}{% include "hx/item.njk" %}
+{% endfor %}</div>
+</div>
+<i class="sb" aria-hidden="true"></i>
+</section>
+<script src="{{ '/js/hx-filter.js' | v }}" defer></script>

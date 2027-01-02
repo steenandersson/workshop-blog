@@ -1,0 +1,6 @@
+[
+  { "id": "work", "name": "Work", "blurb": "Notes from the day job: products, teams and how things get built.", "art": "work-desk" },
+  { "id": "carpentry", "name": "Carpentry Projects", "blurb": "Furniture, joinery and builds for the workshop.", "art": "carp-bench" },
+  { "id": "technology", "name": "Technology Projects", "blurb": "Keyboards, old computers and small software.", "art": "tech-board" },
+  { "id": "other", "name": "Other", "blurb": "Everything that doesn't fit anywhere else.", "art": "other-peaks" }
+]

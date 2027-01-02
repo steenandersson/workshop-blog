@@ -1,0 +1,9 @@
+{%- set el = "a" if p.url else "div" -%}
+<{{ el }} class="hx-item{% if p.sample %} is-sample{% endif %}"{% if p.url %} href="{{ p.url }}"{% endif %} data-topic="{{ p.topic }}">
+{% include "hx/thumb.njk" %}
+<div class="hx-tx">
+{% if showTopic or p.date %}<p class="hx-kick">{% if showTopic %}<span>{{ p.topic | topicName }}</span>{% endif %}{% if p.date %}<time datetime="{{ p.date | isoDate }}">{{ p.date | readableDate }}</time>{% endif %}</p>{% endif %}
+<h3>{{ p.title }}</h3>
+{% if p.abstract %}<p class="hx-ab">{{ p.abstract }}</p>{% endif %}
+</div>
+</{{ el }}>

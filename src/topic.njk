@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: topics
+  size: 1
+  alias: topic
+permalink: /topics/{{ topic.id }}/
+eleventyComputed:
+  title: "{{ topic.name }}"
+---
+<link rel="stylesheet" href="{{ '/css/home.css' | v }}">
+<section class="win" aria-label="{{ topic.name }}">
+<div class="tb"><span>{{ topic.name }}</span></div>
+<div class="wb hx">
+<div class="intro"><h1>{{ topic.name }}</h1><p>{{ topic.blurb }}</p></div>
+<div class="hx-grid">
+{% for p in collections.posts | projectsFor(topic.id, sampleProjects) %}{% include "hx/item.njk" %}
+{% else %}<p class="hx-none">Nothing here yet.</p>{% endfor %}
+</div>
+</div>
+<i class="sb" aria-hidden="true"></i>
+</section>

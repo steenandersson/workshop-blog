@@ -2,6 +2,7 @@
 title: Designing for one bit
 date: 2026-12-18
 tags: [Design, Retro computing]
+topic: technology
 lede: A screen with only black and white forces every decision into the open. Here is what I learned redrawing this blog for a 512 × 342 display.
 ---
 

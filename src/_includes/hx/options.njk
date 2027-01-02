@@ -1,0 +1,5 @@
+{# Remove this strip once a home page option is picked. #}
+<nav class="hx-opt" aria-label="Home page options">
+<span>Home page option</span>
+{% for o in [{ id: "a", label: "A · Topic shelves" }, { id: "b", label: "B · Sections" }, { id: "c", label: "C · Catalogue" }] %}<a href="/home-{{ o.id }}/"{% if page.url == "/home-" + o.id + "/" %} aria-current="page"{% endif %}>{{ o.label }}</a>
+{% endfor %}</nav>
