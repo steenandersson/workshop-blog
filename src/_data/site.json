@@ -29,6 +29,13 @@
         "Work+Sans:wght@400;500",
         "IBM+Plex+Mono:wght@400"
       ]
+    },
+    {
+      "id": "irix",
+      "label": "IRIX",
+      "fonts": [
+        "IBM+Plex+Mono:wght@400;600"
+      ]
     }
   ],
   "defaultTheme": "mac"
